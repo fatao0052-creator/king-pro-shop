@@ -78,7 +78,20 @@
       <article class="model-card"><div class="model-art art-3d">◇</div><div class="model-info"><span class="tool-label soon">À CONNECTER</span><h3>Vidéo 3D & animation</h3><p>Préparer des scènes et personnages animés.</p><small>Animation créative</small></div></article>
       <article class="model-card"><div class="model-art art-story">✧</div><div class="model-info"><span class="tool-label soon">À CONNECTER</span><h3>Scènes & narration</h3><p>Organiser les scènes d’une histoire vidéo.</p><small>Storyboard</small></div></article>
     </div>
-    <p class="notice">Ces cartes présentent les catégories prévues. Elles ne lancent pas encore de génération vidéo et aucun crédit n’est débité ici.</p>
+    <div class="image-studio">
+      <div><span class="tool-label live">GÉNÉRATION D’IMAGE CONNECTÉE</span><h3>Créer une image avec Hugging Face</h3><p>Décris l’image souhaitée. Le service peut appliquer des limites ou demander des crédits selon ton compte.</p></div>
+      <form id="imageForm" class="image-form">
+        <label class="field-label" for="imagePrompt">Description de l’image</label>
+        <textarea id="imagePrompt" maxlength="1200" required placeholder="Ex. Une poule super-héros dans une ville futuriste, illustration 3D colorée…"></textarea>
+        <button id="generateImage" class="primary" type="submit">✦ Générer l’image</button>
+        <p id="imageStatus" class="muted" role="status">Connecte-toi pour lancer une création.</p>
+      </form>
+      <div id="imageResult" class="image-result" hidden>
+        <img id="generatedImage" alt="Image générée par King Pro Shop">
+        <a id="downloadImage" class="text-link" download="king-pro-shop-image.png">Télécharger l’image</a>
+      </div>
+    </div>
+    <p class="notice">La génération vidéo n’est pas encore connectée. Ce module active uniquement la création d’images.</p>
   </section>
   <section id="ideas" class="section-wrap ideas-section"><div><small class="eyebrow">SCÈNES & IDÉES</small><h2>Une idée commence ici.</h2><p>Prépare tes personnages, tes dialogues et tes scènes avant de passer à la création.</p></div><div class="idea-tiles"><div>✎ <b>Scénarios</b><small>En préparation</small></div><div>◈ <b>Personnages</b><small>En préparation</small></div><div>▤ <b>Storyboard</b><small>En préparation</small></div></div></section>
   <section id="account" class="section-wrap account-section">
