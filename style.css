@@ -21,3 +21,9 @@ button{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:12
 .image-form textarea{display:block;width:100%;min-height:105px;resize:vertical;background:#0d0c1b;border:1px solid var(--line);border-radius:10px;padding:12px;color:#fff;font:13px/1.6 Arial,sans-serif;margin-bottom:12px}
 .image-form button:disabled{opacity:.5;cursor:wait}.image-result{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;align-items:flex-start}.image-result img{display:block;max-width:100%;max-height:560px;border-radius:14px;border:1px solid var(--line)}.image-result a{font-size:13px}
 @media(max-width:680px){.image-studio{grid-template-columns:1fr;padding:17px}.image-result{grid-column:1}}
+
+/* Petit logo animé uniquement pendant la réflexion de King.Chat */
+.thinking-bubble{display:flex;align-items:center;gap:10px;color:#d8cdf4}
+.thinking-logo{width:25px;height:25px;flex:0 0 25px;display:inline-grid;place-items:center;border-radius:9px;background:#2b2148;color:#d1bdff;font-size:17px;animation:king-thinking-spin 1.15s linear infinite}
+@keyframes king-thinking-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.thinking-logo{animation:none}}
