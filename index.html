@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#090817"><meta name="description" content="King Pro Shop — ton studio créatif IA.">
 <title>King Pro Shop — Studio IA</title>
 <link rel="stylesheet" href="/style.css">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="window.dispatchEvent(new Event('google-gsi-ready'))"></script>
 </head>
 <body>
 <header class="topbar">
@@ -13,7 +13,7 @@
   <nav class="topnav" aria-label="Navigation principale">
     <a href="#home">Accueil</a><a href="#chat">King.Chat</a><a href="#discover">Découvrir</a><a href="#video">Studio vidéo</a><a href="#account">Mon compte</a>
   </nav>
-  <div class="actions"><span id="credits">0 crédits</span><button id="login">Continuer avec Google</button><button id="logout" hidden>Déconnexion</button></div>
+  <div class="actions"><span id="credits">0 crédits</span><div id="googleLoginContainer"><button id="login" type="button">Continuer avec Google</button><div id="googleButton" hidden></div></div><button id="logout" hidden>Déconnexion</button></div>
 </header>
 <main id="home">
   <section class="hero">
