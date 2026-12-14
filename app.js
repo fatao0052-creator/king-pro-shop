@@ -62,3 +62,19 @@ loadVideoVotes();
 
 const instructionsBox=$("chatInstructions");if(instructionsBox){instructionsBox.value=localStorage.getItem("kingchat_instructions")||"";$("saveInstructions").onclick=()=>{localStorage.setItem("kingchat_instructions",instructionsBox.value.trim());$("instructionsStatus").textContent="Préférences enregistrées sur cet appareil.";notify("Préférences King.Chat enregistrées.")}}
 document.querySelectorAll("[data-copy-prompt]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.copyPrompt;try{navigator.clipboard.writeText(p);notify("Prompt copié.")}catch{const t=document.createElement("textarea");t.value=p;document.body.append(t);t.select();document.execCommand("copy");t.remove();notify("Prompt copié.")}}));
+
+const imageForm=$("imageForm");
+if(imageForm)imageForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!current){notify("Connecte-toi avec Google pour créer une image.");$("login").click();return}
+  const prompt=$("imagePrompt").value.trim();if(!prompt)return;
+  const button=$("imageSubmit"),status=$("imageStatus"),result=$("imageResult");
+  button.disabled=true;button.textContent="Génération en cours…";status.textContent="Le serveur prépare ton image. Cela peut prendre un moment.";result.hidden=true;
+  try{
+    const data=await request("/api/image",{prompt});
+    $("generatedImage").src=data.image;
+    $("downloadImage").href=data.image;
+    result.hidden=false;status.textContent="Image créée avec succès. Aucun crédit King Pro Shop n’a été débité.";
+  }catch(error){status.textContent=error.message;notify(error.message)}
+  finally{button.disabled=false;button.textContent="✦ Générer une image"}
+});
