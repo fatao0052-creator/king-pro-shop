@@ -1,1 +1,1 @@
-{"name":"king-pro-shop","version":"1.0.0","private":true,"engines":{"node":">=20"},"dependencies":{"google-auth-library":"^9.15.1","jose":"^5.9.6"}}
+{"name":"king-pro-shop","version":"1.0.0","private":true,"engines":{"node":">=20"},"dependencies":{"google-auth-library":"^9.15.1","jose":"^5.9.6","@huggingface/inference":"^4.0.0"}}
