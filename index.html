@@ -11,7 +11,7 @@
 <header class="topbar">
   <a class="brand" href="#home"><span class="crown">♛</span> KING PRO SHOP</a>
   <nav class="topnav" aria-label="Navigation principale">
-    <a href="#home">Accueil</a><a href="#chat">King.Chat</a><a href="#discover">Découvrir</a><a href="#video">Studio vidéo</a><a href="#account">Mon compte</a><a href="#prompts">Prompts</a><a href="#community">Communauté</a>
+    <a href="#home">Accueil</a><a href="#chat">King.Chat</a><a href="#discover">Découvrir</a><a href="#video">Studio vidéo</a><a href="#video-library">Bibliothèque</a><a href="#account">Mon compte</a><a href="#prompts">Prompts</a><a href="#community">Communauté</a>
   </nav>
   <div class="actions"><span id="credits">0 crédits</span><div id="googleLoginContainer"><button id="login" type="button">Continuer avec Google</button><div id="googleButton" hidden></div></div><button id="logout" hidden>Déconnexion</button></div>
 </header>
@@ -78,6 +78,19 @@
       <article class="model-card"><div class="model-art art-3d">◇</div><div class="model-info"><span class="tool-label soon">À CONNECTER</span><h3>Vidéo 3D & animation</h3><p>Préparer des scènes et personnages animés.</p><small>Animation créative</small></div></article>
       <article class="model-card"><div class="model-art art-story">✧</div><div class="model-info"><span class="tool-label soon">À CONNECTER</span><h3>Scènes & narration</h3><p>Organiser les scènes d’une histoire vidéo.</p><small>Storyboard</small></div></article>
     </div>
+    <section id="video-library" class="video-library">
+      <div class="section-head"><div><small class="eyebrow">EXTRAITS SOUS LICENCE LIBRE</small><h2>Bibliothèque vidéo</h2></div><p>Parcours des vidéos de Wikimedia Commons. Chaque extrait affiche son auteur et sa licence.</p></div>
+      <div class="library-toolbar">
+        <label for="libraryCategory">Catégorie</label>
+        <select id="libraryCategory">
+          <option value="nature">Nature & paysages</option><option value="city">Villes</option><option value="animals">Animaux</option><option value="technology">Technologie</option><option value="sport">Sport</option><option value="cooking">Cuisine</option><option value="travel">Voyage</option><option value="science">Science</option><option value="space">Espace</option><option value="animation">Animation</option>
+        </select>
+        <button id="loadLibrary" class="primary" type="button">Afficher les vidéos</button>
+      </div>
+      <p id="libraryStatus" class="muted" role="status">Chargement des vidéos libres de droits…</p>
+      <div id="libraryGrid" class="library-grid"></div>
+      <p class="notice">Les conditions varient selon chaque fichier. Vérifie la page source et respecte les crédits et la licence avant toute utilisation. Les vidéos originales ne sont pas téléchargeables depuis cette galerie.</p>
+    </section>
     <div class="image-studio">
       <div><span class="tool-label live">GÉNÉRATION D’IMAGE CONNECTÉE</span><h3>Créer une image avec Hugging Face</h3><p>Décris l’image souhaitée. Le service peut appliquer des limites ou demander des crédits selon ton compte.</p></div>
       <form id="imageForm" class="image-form">
