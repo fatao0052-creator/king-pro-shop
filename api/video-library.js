@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
     if (!response.ok) throw new Error("Commons API unavailable");
     const data = await response.json();
     const pages = Object.values(data.query?.pages || {});
-    const allowed = /^(CC0|CC BY|CC BY-SA|Public domain)/i;
+    const allowed = /^(CC0\\b|CC BY \\d|CC BY-SA \\d|Public domain)/i;
     const items = pages.map(page => {
       const info = page.imageinfo?.[0];
       const meta = info?.extmetadata || {};
