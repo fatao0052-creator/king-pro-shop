@@ -72,7 +72,7 @@ if(imageForm){
     const prompt=$("imagePrompt").value.trim();
     if(!prompt)return;
     const button=$("generateImage"),status=$("imageStatus");
-    button.disabled=true;status.textContent="Hugging Face prépare ton image…";
+    button.disabled=true;status.textContent="King Pro Shop prépare ton image…";
     try{
       const response=await fetch("/api/generate-image",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({prompt})});
       if(!response.ok){const data=await response.json().catch(()=>({}));throw Error(data.error||"La génération a échoué.")}
