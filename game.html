@@ -39,7 +39,6 @@ const blues=[],reds=[];for(let i=0;i<5;i++){blues.push(chicken(blue,-13+i*2.5,i=
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.48,20,16),white);ball.position.set(0,.55,0);ball.castShadow=true;scene.add(ball);const ballMark=new THREE.Mesh(new THREE.CircleGeometry(.48,24),new THREE.MeshBasicMaterial({color:0x102017,side:THREE.DoubleSide}));ballMark.position.y=-.05;ballMark.rotation.x=-Math.PI/2;ball.add(ballMark);
 let bx=0,bz=0,bvx=0,bvz=0,bs=0,rs=0,time=90,ended=false,selected=blues[1];const keys={};let move={x:0,z:0};
 function selectNearest(){let best=blues[1],d=1e9;for(const p of blues.slice(1)){const q=Math.hypot(p.x-bx,p.z-bz);if(q<d){d=q;best=p}}selected=best}
-function act(type){if(ended)return;const dx=bx-selected.x,dz=bz-selected.z,dist=Math.hypot(dx,dz);if(type==='shoot'&&dist<5.8){bvx= (Math.sign(24-bx)*1.35)+.35;b vz=0;} }
 function kick(type){if(ended)return;const dx=bx-selected.x,dz=bz-selected.z,d=Math.hypot(dx,dz);if(d>6)return;const dir=dx/(d||1),side=dz/(d||1);if(type==='shoot'){bvx=dir*1.05+(selected.team===blue?.85:-.85);bvz=side*.55+(Math.random()-.5)*.35}else{bvx=dir*1.45;bvz=side*1.45} }
 function score(team){if(team==='blue')bs++;else rs++;document.getElementById('bs').textContent=bs;document.getElementById('rs').textContent=rs;bx=0;bz=0;bvx=0;bvz=0;ball.position.set(0,.55,0);for(const p of [...blues,...reds]){p.x=p.homeX;p.z=p.homeZ}}
 document.getElementById('shoot').onclick=()=>kick('shoot');document.getElementById('pass').onclick=()=>kick('pass');document.getElementById('restart').onclick=()=>location.reload();
