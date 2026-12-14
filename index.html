@@ -1,1 +1,51 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090817"><title>King Pro Shop — Studio IA</title><link rel="stylesheet" href="/style.css"><script src="https://accounts.google.com/gsi/client" async defer></script></head><body><header><a class="brand" href="/">👑 KING PRO SHOP</a><div class="actions"><span id="credits">0 crédits</span><button id="login">Continuer avec Google</button><button id="logout" hidden>Déconnexion</button></div></header><main><section class="hero"><small>TON STUDIO CRÉATIF IA</small><h1>Transforme tes idées<br><em>en créations.</em></h1><p>Un espace pour discuter avec l’IA, développer tes concepts et préparer tes créations.</p><button class="primary" id="start">Commencer maintenant →</button><div class="orbit">K✦</div></section><section><small>TON ESPACE</small><h2>Un studio. Plusieurs possibilités.</h2><div class="cards"><article><b>✧</b><h3>king.chat</h3><p>Discute avec ton assistant IA Gemini.</p><button data-open="chat">Ouvrir King.Chat →</button></article><article><b>▣</b><h3>Studio Vidéo</h3><p>Prépare des idées, scripts et prompts vidéo.</p><span class="tag">BIENTÔT</span></article><article><b>✺</b><h3>Scènes & Idées</h3><p>Développe tes concepts et scénarios créatifs.</p><span class="tag">BIENTÔT</span></article></div></section><section id="chat"><small>ASSISTANT IA</small><h2>Parlons de ton idée.</h2><div id="messages" class="messages"><p class="muted">Connecte-toi avec Google pour commencer à discuter avec King.Chat.</p></div><form id="chatForm"><textarea id="prompt" maxlength="4000" placeholder="Écris ton message ici…" required></textarea><button class="primary">Envoyer ↑</button></form><p class="muted">Vérifie les informations importantes fournies par l’IA.</p></section><section class="account"><div><small>MON COMPTE</small><h2>Ton espace personnel</h2><p id="accountText">Non connecté</p></div><div><small>CRÉDITS</small><h2 id="creditCount">—</h2></div></section><section id="admin" hidden class="account"><div><small>ESPACE PRIVÉ</small><h2>Administration</h2><p>Accès administrateur vérifié.</p></div><b id="adminEmail"></b></section><p class="muted"><a href="/privacy.html">Confidentialité</a></p></main><footer>© <span id="year"></span> King Pro Shop</footer><div id="toast" role="status"></div><script src="/app.js" defer></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090817"><title>King Pro Shop — King.Chat</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">👑 KING PRO SHOP</a>
+  <div class="actions"><span id="credits">0 crédits</span><button id="login">Continuer avec Google</button><button id="logout" hidden>Déconnexion</button></div>
+</header>
+<main>
+  <section class="hero">
+    <small>TON STUDIO CRÉATIF IA</small><h1>Transforme tes idées<br><em>en créations.</em></h1>
+    <p>Un espace pour discuter avec l’IA, développer tes concepts et préparer tes créations.</p>
+    <button class="primary" id="start">Ouvrir King.Chat →</button><div class="orbit">K✦</div>
+  </section>
+  <section class="workspace-intro"><small>TON ESPACE</small><h2>Un studio. Plusieurs possibilités.</h2>
+    <div class="cards">
+      <article><b>✧</b><h3>king.chat</h3><p>Discute avec ton assistant IA Gemini.</p><button data-open="chat">Ouvrir King.Chat →</button></article>
+      <article><b>▣</b><h3>Studio Vidéo</h3><p>Prépare des idées, scripts et prompts vidéo.</p><span class="tag">BIENTÔT</span></article>
+      <article><b>✺</b><h3>Scènes & Idées</h3><p>Développe tes concepts et scénarios créatifs.</p><span class="tag">BIENTÔT</span></article>
+    </div>
+  </section>
+  <section id="chat" class="chat-section">
+    <div class="chat-sidebar">
+      <button id="newChat" class="new-chat">＋ Nouvelle discussion</button>
+      <div class="history-heading">RÉCENT</div><div id="chatHistory" class="chat-history"></div>
+      <div class="sidebar-bottom"><span id="accountText">Non connecté</span><span id="creditCount">— crédits</span></div>
+    </div>
+    <div class="chat-main">
+      <div class="chat-heading"><div><small>KING PRO SHOP</small><h2>King.Chat</h2></div><span class="online-dot">IA Gemini</span></div>
+      <div id="messages" class="messages">
+        <div class="welcome"><div class="welcome-mark">✦</div><h2>Que souhaites-tu créer aujourd’hui ?</h2><p>Pose une question, imagine une vidéo ou demande de l’aide pour ton projet.</p>
+        <div class="suggestions"><button type="button" data-prompt="Aide-moi à trouver une idée de vidéo drôle.">💡 Idée de vidéo</button><button type="button" data-prompt="Écris un scénario court pour TikTok.">🎬 Scénario TikTok</button><button type="button" data-prompt="Explique-moi comment créer un site web.">💻 Aide informatique</button></div></div>
+      </div>
+      <form id="chatForm" class="composer">
+        <textarea id="prompt" maxlength="4000" rows="1" placeholder="Écris ton message à King.Chat…" required></textarea>
+        <button class="send-button" aria-label="Envoyer">↑</button>
+      </form>
+      <p class="disclaimer">King.Chat peut faire des erreurs. Vérifie les informations importantes.</p>
+    </div>
+  </section>
+  <section id="admin" hidden class="account"><div><small>ESPACE PRIVÉ</small><h2>Administration</h2><p>Accès administrateur vérifié.</p></div><b id="adminEmail"></b></section>
+  <p class="muted privacy"><a href="/privacy.html">Confidentialité</a></p>
+</main>
+<footer>© <span id="year"></span> King Pro Shop</footer><div id="toast" role="status"></div>
+<script src="/app.js" defer></script>
+</body></html>
