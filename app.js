@@ -26,3 +26,21 @@ $("messages").addEventListener("click",e=>{const b=e.target.closest("[data-promp
 $("prompt").addEventListener("input",()=>{$("prompt").style.height="auto";$("prompt").style.height=Math.min($("prompt").scrollHeight,150)+"px"});
 $("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatForm").requestSubmit()}});
 $("chatForm").onsubmit=async e=>{e.preventDefault();if(sending)return;if(!current){notify("Connecte-toi avec Google pour discuter.");$("login").click();return}const v=$("prompt").value.trim();if(!v)return;if(!activeChat())newChat();$("prompt").value="";$("prompt").style.height="auto";addMessage(v,"user");sending=true;const btn=document.querySelector(".send-button");btn.disabled=true;const wait=document.createElement("div");wait.className="bubble bot";wait.textContent="King.Chat réfléchit…";$("messages").append(wait);$("messages").scrollTop=$("messages").scrollHeight;try{const d=await request("/api/chat",{message:v});wait.remove();addMessage(d.reply||"Je n’ai pas reçu de réponse.","bot");if(d.credits!==undefined){current.credits=d.credits;account(current)}}catch(err){wait.remove();addMessage("Une erreur est survenue : "+err.message,"bot")}finally{sending=false;btn.disabled=false;$("prompt").focus()}};
+
+function loadVideoVotes(){
+  let votes={};try{votes=JSON.parse(localStorage.getItem("king_video_votes")||"{}")||{}}catch(e){}
+  document.querySelectorAll("[data-vote]").forEach(b=>{
+    const key=b.dataset.vote,choice=votes[key];
+    if(choice===b.dataset.value)b.classList.add("selected");
+    const status=$("vote-"+key);
+    if(status&&choice)status.textContent=choice==="like"?"Tu as aimé cet exemple.":"Tu n’as pas aimé cet exemple.";
+  });
+}
+document.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",()=>{
+  const key=b.dataset.vote,value=b.dataset.value;
+  let votes={};try{votes=JSON.parse(localStorage.getItem("king_video_votes")||"{}")||{}}catch(e){}
+  votes[key]=value;try{localStorage.setItem("king_video_votes",JSON.stringify(votes))}catch(e){}
+  document.querySelectorAll('[data-vote="'+key+'"]').forEach(x=>x.classList.toggle("selected",x.dataset.value===value));
+  const status=$("vote-"+key);if(status)status.textContent=value==="like"?"Tu as aimé cet exemple.":"Tu n’as pas aimé cet exemple.";
+}));
+loadVideoVotes();
