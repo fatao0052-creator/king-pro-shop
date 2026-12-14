@@ -87,3 +87,49 @@ if(imageForm){
     finally{button.disabled=false}
   });
 }
+
+/* Bibliothèque de vidéos ouvertes : les crédits et licences restent visibles. */
+const libraryCategory=$("libraryCategory");
+const libraryGrid=$("libraryGrid");
+const libraryStatus=$("libraryStatus");
+async function loadVideoLibrary(){
+  if(!libraryGrid||!libraryCategory||!libraryStatus)return;
+  const button=$("loadLibrary");
+  if(button)button.disabled=true;
+  libraryStatus.textContent="Recherche des vidéos et vérification des licences…";
+  libraryGrid.replaceChildren();
+  try{
+    const data=await request("/api/video-library?category="+encodeURIComponent(libraryCategory.value));
+    if(!data.items?.length){
+      libraryStatus.textContent="Aucune vidéo correspondant à cette catégorie et aux licences acceptées pour le moment. Essaie une autre catégorie.";
+      return;
+    }
+    libraryStatus.textContent=data.items.length+" extrait(s) trouvé(s). Les fichiers restent hébergés par leur source.";
+    data.items.forEach(item=>{
+      const card=document.createElement("article");card.className="library-card";
+      const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="none";player.src=item.url;
+      player.setAttribute("aria-label","Aperçu vidéo : "+item.title);
+      const body=document.createElement("div");body.className="library-card-info";
+      const title=document.createElement("h3");title.textContent=item.title;
+      const author=document.createElement("p");author.textContent="Auteur : "+item.author;
+      const license=document.createElement("p");license.textContent="Licence : "+item.license;
+      const links=document.createElement("div");links.className="library-links";
+      const source=document.createElement("a");source.href=item.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent="Voir la source et les conditions";
+      const licenseLink=document.createElement("a");licenseLink.href=item.licenseUrl;licenseLink.target="_blank";licenseLink.rel="noopener noreferrer";licenseLink.textContent="Lire la licence";
+      const use=document.createElement("button");use.type="button";use.textContent="Préparer un projet avec cet extrait";
+      use.addEventListener("click",()=>{
+        const promptBox=$("prompt");
+        const message="Aide-moi à préparer un montage vidéo à partir de cet extrait libre, en respectant sa licence. Titre : "+item.title+". Auteur : "+item.author+". Licence : "+item.license+". Source : "+item.source+". Propose un scénario et un plan de montage, sans prétendre avoir monté ou exporté la vidéo.";
+        if(!current){notify("Connecte-toi pour préparer ton projet.");$("login").click();return}
+        goTo("chat");if(!activeChat())newChat();promptBox.value=message;promptBox.focus();
+      });
+      links.append(source,licenseLink);
+      body.append(title,author,license,links,use);
+      card.append(player,body);libraryGrid.append(card);
+    });
+  }catch(error){libraryStatus.textContent=error.message||"Impossible de charger la bibliothèque."}
+  finally{if(button)button.disabled=false}
+}
+if($("loadLibrary"))$("loadLibrary").addEventListener("click",loadVideoLibrary);
+if(libraryCategory)libraryCategory.addEventListener("change",loadVideoLibrary);
+if(libraryGrid)loadVideoLibrary();
