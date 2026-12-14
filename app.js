@@ -1,5 +1,5 @@
 const CLIENT_ID="861571698166-k8q95cdms8jtd1ihns6vm088l9fe5erj.apps.googleusercontent.com";
-let current=null, chats=[], activeChatId=null, sending=false;
+let current=null, chats=[], activeChatId=null, sending=false, googleInitialized=false;
 const $=id=>document.getElementById(id);
 function notify(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3000)}
 async function request(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},credentials:"same-origin",body:body?JSON.stringify(body):undefined});const d=await r.json().catch(()=>({error:"Réponse serveur invalide"}));if(!r.ok)throw Error(d.error||"Erreur");return d}
@@ -12,11 +12,26 @@ function activeChat(){return chats.find(c=>c.id===activeChatId)}
 function openChat(id){activeChatId=id;renderHistory();renderMessages()}
 function renderMessages(){const box=$("messages"),c=activeChat();box.innerHTML="";if(!c||!c.messages.length){box.innerHTML='<div class="welcome"><div class="welcome-mark">✦</div><h2>Que souhaites-tu créer aujourd’hui ?</h2><p>Pose une question, imagine une vidéo ou demande de l’aide pour ton projet.</p><div class="suggestions"><button type="button" data-prompt="Aide-moi à trouver une idée de vidéo drôle.">💡 Idée de vidéo</button><button type="button" data-prompt="Écris un scénario court pour TikTok.">🎬 Scénario TikTok</button><button type="button" data-prompt="Explique-moi comment créer un site web.">💻 Aide informatique</button></div></div>';return}c.messages.forEach(m=>{const d=document.createElement("div");d.className="bubble "+m.role;d.textContent=m.text;box.append(d)});box.scrollTop=box.scrollHeight}
 function addMessage(text,role){let c=activeChat();if(!c){newChat();c=activeChat()}c.messages.push({role,text});if(c.title==="Nouvelle discussion"&&role==="user")c.title=text.slice(0,42)+(text.length>42?"…":"");saveChats();renderHistory();renderMessages()}
-function initGoogle(){if(window.google?.accounts?.id)google.accounts.id.initialize({client_id:CLIENT_ID,callback:async x=>{try{const d=await request("/api/auth/google",{credential:x.credential});account(d.user);notify("Connexion réussie.");if(!chats.length)newChat()}catch(e){notify(e.message)}}})}
+function initGoogle(){
+  if(googleInitialized||!window.google?.accounts?.id)return;
+  googleInitialized=true;
+  google.accounts.id.initialize({client_id:CLIENT_ID,auto_select:false,callback:async x=>{
+    try{
+      const d=await request("/api/auth/google",{credential:x.credential});
+      account(d.user);notify("Connexion réussie.");if(!chats.length)newChat();
+    }catch(e){notify(e.message)}
+  }});
+  const googleButton=$("googleButton");
+  if(googleButton){
+    google.accounts.id.renderButton(googleButton,{type:"standard",theme:"filled_black",size:"large",text:"continue_with",shape:"pill",logo_alignment:"left",width:220});
+    googleButton.hidden=false;
+    $("login").hidden=true;
+  }
+}
 function goTo(id){const target=$(id);if(target)target.scrollIntoView({behavior:"smooth",block:"start"})}
-window.addEventListener("load",()=>{loadChats();initGoogle();request("/api/auth/me").then(d=>account(d.user)).catch(()=>account(null));$("year").textContent=new Date().getFullYear()});
-$("login").onclick=()=>{if(!window.google?.accounts?.id){notify("Google n'est pas encore chargé. Réessaie dans quelques secondes.");return}google.accounts.id.prompt()};
-$("logout").onclick=async()=>{try{await request("/api/auth/logout",{});account(null);notify("Déconnecté.")}catch(e){notify(e.message)}};
+window.addEventListener("google-gsi-ready",initGoogle);window.addEventListener("load",()=>{loadChats();initGoogle();request("/api/auth/me").then(d=>account(d.user)).catch(()=>account(null));$("year").textContent=new Date().getFullYear()});
+$("login").onclick=()=>{initGoogle();if(!window.google?.accounts?.id){notify("Google ne s'est pas encore chargé. Réessaie dans quelques secondes.");return}google.accounts.id.prompt()};
+$("logout").onclick=async()=>{try{await request("/api/auth/logout",{});if(window.google?.accounts?.id)google.accounts.id.disableAutoSelect();account(null);notify("Déconnecté.")}catch(e){notify(e.message)}};
 function goChat(){if(!current){notify("Connecte-toi avec Google pour utiliser King.Chat.");$("login").click();return}goTo("chat");$("prompt").focus()}
 $("start").onclick=goChat;
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{const target=b.dataset.go;if(target==="chat")goChat();else goTo(target)}));
