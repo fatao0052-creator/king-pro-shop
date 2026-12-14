@@ -11,7 +11,7 @@
 <header class="topbar">
   <a class="brand" href="#home"><span class="crown">♛</span> KING PRO SHOP</a>
   <nav class="topnav" aria-label="Navigation principale">
-    <a href="#home">Accueil</a><a href="#chat">King.Chat</a><a href="#discover">Découvrir</a><a href="#video">Studio vidéo</a><a href="#account">Mon compte</a>
+    <a href="#home">Accueil</a><a href="#chat">King.Chat</a><a href="#discover">Découvrir</a><a href="#video">Studio vidéo</a><a href="#account">Mon compte</a><a href="#prompts">Prompts</a><a href="#community">Communauté</a>
   </nav>
   <div class="actions"><span id="credits">0 crédits</span><div id="googleLoginContainer"><button id="login" type="button">Continuer avec Google</button><div id="googleButton" hidden></div></div><button id="logout" hidden>Déconnexion</button></div>
 </header>
@@ -84,8 +84,20 @@
   <section id="account" class="section-wrap account-section">
     <div class="section-head"><div><small class="eyebrow">ESPACE PERSONNEL</small><h2>Mon compte</h2></div><p>Connecte-toi pour consulter les informations de ta session.</p></div>
     <div class="account-grid"><article class="account-card"><div class="account-avatar">♙</div><div><small>COMPTE CONNECTÉ</small><h3 id="profileName">Visiteur</h3><p id="profileEmail">Connecte-toi avec Google pour afficher ton compte.</p><span id="profileCredits" class="credit-pill">0 crédits</span></div></article>
-    <article class="account-card settings-card"><h3>Paramètres du compte</h3><p>Confidentialité, préférences et gestion du profil seront ajoutées avec un stockage sécurisé.</p><span class="tool-label soon">EN PRÉPARATION</span></article>
+    <article class="account-card settings-card"><h3>Personnalisation de King.Chat</h3><p>Définis tes préférences et la manière dont ton assistant doit t’aider. Elles restent enregistrées sur cet appareil.</p><label for="chatInstructions" class="field-label">Mes instructions personnelles</label><textarea id="chatInstructions" class="settings-input" maxlength="1200" placeholder="Ex. Réponds en français, explique étape par étape…"></textarea><button id="saveInstructions" type="button" class="primary settings-save">Enregistrer mes préférences</button><small id="instructionsStatus" class="muted">Stockage local sur cet appareil.</small></article>
     <article class="account-card settings-card"><h3>Mes clips & créations</h3><p>La sauvegarde en ligne de tes clips sera disponible après la mise en place de l’espace de stockage.</p><span class="tool-label soon">EN PRÉPARATION</span></article></div>
+  </section>
+  <section id="prompts" class="section-wrap prompts-section">
+    <div class="section-head"><div><small class="eyebrow">BIBLIOTHÈQUE CRÉATIVE</small><h2>Des prompts prêts à adapter.</h2></div><p>Choisis une idée, copie-la et personnalise-la dans King.Chat.</p></div>
+    <div class="prompt-grid">
+      <article class="prompt-card"><span class="tool-label live">VIDÉO COURTE</span><h3>Sketch comique 3D</h3><p>Imagine une scène comique en animation 3D, avec deux personnages expressifs, des dialogues naturels en français, une chute surprenante et un format vertical 9:16.</p><button type="button" data-copy-prompt="Imagine une scène comique en animation 3D, avec deux personnages expressifs, des dialogues naturels en français, une chute surprenante et un format vertical 9:16.">Copier le prompt</button></article>
+      <article class="prompt-card"><span class="tool-label live">PUBLICITÉ</span><h3>Vidéo produit</h3><p>Crée un concept publicitaire dynamique pour présenter un produit, avec une accroche claire, trois plans visuels et une conclusion mémorable.</p><button type="button" data-copy-prompt="Crée un concept publicitaire dynamique pour présenter un produit, avec une accroche claire, trois plans visuels et une conclusion mémorable.">Copier le prompt</button></article>
+      <article class="prompt-card"><span class="tool-label live">STORYBOARD</span><h3>Histoire en 5 scènes</h3><p>Prépare une histoire en cinq scènes. Pour chaque scène, décris le décor, les personnages, l’action, le cadrage et les dialogues.</p><button type="button" data-copy-prompt="Prépare une histoire en cinq scènes. Pour chaque scène, décris le décor, les personnages, l’action, le cadrage et les dialogues.">Copier le prompt</button></article>
+    </div>
+  </section>
+  <section id="community" class="section-wrap community-section">
+    <div><small class="eyebrow">COMMUNAUTÉ KING PRO SHOP</small><h2>Échange autour de tes créations.</h2><p>Un espace pour partager des idées, découvrir des prompts et suivre les nouveautés.</p></div>
+    <div class="community-card"><div class="community-mark">◉</div><div><h3>Groupe WhatsApp</h3><p>Le lien d’invitation officiel doit être ajouté par l’administrateur avant d’activer ce bouton. Aucun lien de groupe n’est inventé.</p><span class="tool-label soon">LIEN À CONFIGURER</span></div></div>
   </section>
   <section id="admin" hidden class="admin-panel"><div><small class="eyebrow">ESPACE PRIVÉ</small><h2>Administration</h2><p>Accès administrateur vérifié pour cette session.</p></div><b id="adminEmail"></b></section>
   <p class="muted privacy"><a href="/privacy.html">Confidentialité</a></p>
