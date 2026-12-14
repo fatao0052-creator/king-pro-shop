@@ -62,3 +62,28 @@ loadVideoVotes();
 
 const instructionsBox=$("chatInstructions");if(instructionsBox){instructionsBox.value=localStorage.getItem("kingchat_instructions")||"";$("saveInstructions").onclick=()=>{localStorage.setItem("kingchat_instructions",instructionsBox.value.trim());$("instructionsStatus").textContent="Préférences enregistrées sur cet appareil.";notify("Préférences King.Chat enregistrées.")}}
 document.querySelectorAll("[data-copy-prompt]").forEach(b=>b.addEventListener("click",()=>{const p=b.dataset.copyPrompt;try{navigator.clipboard.writeText(p);notify("Prompt copié.")}catch{const t=document.createElement("textarea");t.value=p;document.body.append(t);t.select();document.execCommand("copy");t.remove();notify("Prompt copié.")}}));
+
+let generatedImageUrl=null;
+const imageForm=$("imageForm");
+if(imageForm){
+  imageForm.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!current){notify("Connecte-toi avec Google pour créer une image.");$("login").click();return}
+    const prompt=$("imagePrompt").value.trim();
+    if(!prompt)return;
+    const button=$("generateImage"),status=$("imageStatus");
+    button.disabled=true;status.textContent="Hugging Face prépare ton image…";
+    try{
+      const response=await fetch("/api/generate-image",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({prompt})});
+      if(!response.ok){const data=await response.json().catch(()=>({}));throw Error(data.error||"La génération a échoué.")}
+      const blob=await response.blob();
+      if(generatedImageUrl)URL.revokeObjectURL(generatedImageUrl);
+      generatedImageUrl=URL.createObjectURL(blob);
+      $("generatedImage").src=generatedImageUrl;
+      $("downloadImage").href=generatedImageUrl;
+      $("imageResult").hidden=false;
+      status.textContent="Image prête. Tu peux l’ouvrir ou la télécharger.";
+    }catch(error){status.textContent=error.message;notify(error.message)}
+    finally{button.disabled=false}
+  });
+}
