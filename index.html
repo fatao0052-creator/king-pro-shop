@@ -80,6 +80,17 @@
     </div>
     <p class="notice">Ces cartes présentent les catégories prévues. Elles ne lancent pas encore de génération vidéo et aucun crédit n’est débité ici.</p>
   </section>
+  <section id="image-studio" class="section-wrap image-studio">
+    <div class="section-head"><div><small class="eyebrow">GÉNÉRATEUR D’IMAGES</small><h2>Crée une image avec l’IA.</h2></div><p>Décris ton idée. Le résultat apparaîtra ici si le moteur est correctement configuré.</p></div>
+    <form id="imageForm" class="image-form">
+      <label for="imagePrompt" class="field-label">Description de l’image</label>
+      <textarea id="imagePrompt" maxlength="1200" rows="3" placeholder="Ex. Un petit poulet footballeur en 3D dans un stade lumineux…" required></textarea>
+      <button id="imageSubmit" class="primary" type="submit">✦ Générer une image</button>
+    </form>
+    <p id="imageStatus" class="notice" role="status">Connexion au moteur Hugging Face en attente de configuration.</p>
+    <div id="imageResult" class="image-result" hidden><img id="generatedImage" alt="Image générée par King Pro Shop"><a id="downloadImage" class="text-link" download="king-pro-shop-image.png">Télécharger l’image</a></div>
+    <p class="notice">Le générateur utilise un modèle Hugging Face. La disponibilité et les éventuels frais dépendent du fournisseur et de son quota. Aucun crédit King Pro Shop n’est débité pour le moment.</p>
+  </section>
   <section id="ideas" class="section-wrap ideas-section"><div><small class="eyebrow">SCÈNES & IDÉES</small><h2>Une idée commence ici.</h2><p>Prépare tes personnages, tes dialogues et tes scènes avant de passer à la création.</p></div><div class="idea-tiles"><div>✎ <b>Scénarios</b><small>En préparation</small></div><div>◈ <b>Personnages</b><small>En préparation</small></div><div>▤ <b>Storyboard</b><small>En préparation</small></div></div></section>
   <section id="account" class="section-wrap account-section">
     <div class="section-head"><div><small class="eyebrow">ESPACE PERSONNEL</small><h2>Mon compte</h2></div><p>Connecte-toi pour consulter les informations de ta session.</p></div>
