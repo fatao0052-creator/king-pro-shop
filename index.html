@@ -2,50 +2,68 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090817"><title>King Pro Shop — King.Chat</title>
+<meta name="theme-color" content="#090817"><meta name="description" content="King Pro Shop — ton studio créatif IA.">
+<title>King Pro Shop — Studio IA</title>
 <link rel="stylesheet" href="/style.css">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/">👑 KING PRO SHOP</a>
+  <a class="brand" href="#home"><span class="crown">♛</span> KING PRO SHOP</a>
+  <nav class="topnav" aria-label="Navigation principale">
+    <a href="#home">Accueil</a><a href="#chat">King.Chat</a><a href="#video">Studio vidéo</a><a href="#account">Mon compte</a>
+  </nav>
   <div class="actions"><span id="credits">0 crédits</span><button id="login">Continuer avec Google</button><button id="logout" hidden>Déconnexion</button></div>
 </header>
-<main>
+<main id="home">
   <section class="hero">
-    <small>TON STUDIO CRÉATIF IA</small><h1>Transforme tes idées<br><em>en créations.</em></h1>
-    <p>Un espace pour discuter avec l’IA, développer tes concepts et préparer tes créations.</p>
-    <button class="primary" id="start">Ouvrir King.Chat →</button><div class="orbit">K✦</div>
+    <div class="hero-copy"><small class="eyebrow">TON STUDIO CRÉATIF IA</small><h1>Imagine. Crée.<br><em>Donne vie à tes idées.</em></h1>
+    <p>Retrouve ton assistant IA, tes outils créatifs et ton espace personnel dans une seule plateforme.</p>
+    <div class="hero-actions"><button class="primary" id="start">Ouvrir King.Chat <span>→</span></button><a class="text-link" href="#video">Découvrir les modèles</a></div>
+    <div class="trust-line"><span>✦</span> Un espace créatif pensé pour toi</div></div>
+    <div class="hero-art"><div class="glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-logo">K<span>✦</span></div><div class="float-card card-top">✧ Assistant IA</div><div class="float-card card-bottom">▣ Studio créatif</div></div>
   </section>
-  <section class="workspace-intro"><small>TON ESPACE</small><h2>Un studio. Plusieurs possibilités.</h2>
-    <div class="cards">
-      <article><b>✧</b><h3>king.chat</h3><p>Discute avec ton assistant IA Gemini.</p><button data-open="chat">Ouvrir King.Chat →</button></article>
-      <article><b>▣</b><h3>Studio Vidéo</h3><p>Prépare des idées, scripts et prompts vidéo.</p><span class="tag">BIENTÔT</span></article>
-      <article><b>✺</b><h3>Scènes & Idées</h3><p>Développe tes concepts et scénarios créatifs.</p><span class="tag">BIENTÔT</span></article>
+  <section class="section-wrap" id="tools">
+    <div class="section-head"><div><small class="eyebrow">ESPACE DE CRÉATION</small><h2>Tous tes outils, au même endroit.</h2></div><p>Choisis un espace pour commencer ton travail.</p></div>
+    <div class="tool-grid">
+      <article class="tool-card featured"><div class="tool-icon">✧</div><span class="tool-label live">ASSISTANT IA</span><h3>King.Chat</h3><p>Discute avec ton assistant IA et travaille sur tes idées.</p><button data-go="chat">Ouvrir King.Chat <span>→</span></button></article>
+      <article class="tool-card"><div class="tool-icon">▣</div><span class="tool-label soon">STUDIO CRÉATIF</span><h3>Studio Vidéo</h3><p>Découvre les familles de modèles vidéo prévues dans ton studio.</p><button data-go="video">Voir les modèles <span>→</span></button></article>
+      <article class="tool-card"><div class="tool-icon">✺</div><span class="tool-label soon">INSPIRATION</span><h3>Scènes & Idées</h3><p>Un espace pour préparer tes concepts et tes scénarios.</p><a href="#ideas">Découvrir <span>→</span></a></article>
     </div>
   </section>
   <section id="chat" class="chat-section">
-    <div class="chat-sidebar">
+    <aside class="chat-sidebar">
       <button id="newChat" class="new-chat">＋ Nouvelle discussion</button>
-      <div class="history-heading">RÉCENT</div><div id="chatHistory" class="chat-history"></div>
-      <div class="sidebar-bottom"><span id="accountText">Non connecté</span><span id="creditCount">— crédits</span></div>
-    </div>
+      <div class="history-heading">TES CONVERSATIONS</div><div id="chatHistory" class="chat-history"></div>
+      <div class="sidebar-bottom"><span id="accountText">Non connecté</span><span id="creditCount">— crédits</span><button class="side-link" data-go="account">Mon compte & paramètres</button></div>
+    </aside>
     <div class="chat-main">
-      <div class="chat-heading"><div><small>KING PRO SHOP</small><h2>King.Chat</h2></div><span class="online-dot">IA Gemini</span></div>
-      <div id="messages" class="messages">
-        <div class="welcome"><div class="welcome-mark">✦</div><h2>Que souhaites-tu créer aujourd’hui ?</h2><p>Pose une question, imagine une vidéo ou demande de l’aide pour ton projet.</p>
-        <div class="suggestions"><button type="button" data-prompt="Aide-moi à trouver une idée de vidéo drôle.">💡 Idée de vidéo</button><button type="button" data-prompt="Écris un scénario court pour TikTok.">🎬 Scénario TikTok</button><button type="button" data-prompt="Explique-moi comment créer un site web.">💻 Aide informatique</button></div></div>
-      </div>
-      <form id="chatForm" class="composer">
-        <textarea id="prompt" maxlength="4000" rows="1" placeholder="Écris ton message à King.Chat…" required></textarea>
-        <button class="send-button" aria-label="Envoyer">↑</button>
-      </form>
+      <div class="chat-heading"><div class="chat-title"><span class="mini-mark">✦</span><div><small>KING PRO SHOP</small><h2>King.Chat</h2></div></div><span class="online-dot">Assistant Gemini</span></div>
+      <div id="messages" class="messages"><div class="welcome"><div class="welcome-mark">✦</div><h2>Que souhaites-tu créer aujourd’hui ?</h2><p>Pose une question, imagine une vidéo ou demande de l’aide pour ton projet.</p><div class="suggestions"><button type="button" data-prompt="Aide-moi à trouver une idée de vidéo drôle.">💡 Idée de vidéo</button><button type="button" data-prompt="Écris un scénario court pour TikTok.">🎬 Scénario TikTok</button><button type="button" data-prompt="Explique-moi comment créer un site web.">💻 Aide informatique</button></div></div></div>
+      <form id="chatForm" class="composer"><textarea id="prompt" maxlength="4000" rows="1" placeholder="Écris ton message à King.Chat…" required></textarea><button class="send-button" aria-label="Envoyer">↑</button></form>
       <p class="disclaimer">King.Chat peut faire des erreurs. Vérifie les informations importantes.</p>
     </div>
   </section>
-  <section id="admin" hidden class="account"><div><small>ESPACE PRIVÉ</small><h2>Administration</h2><p>Accès administrateur vérifié.</p></div><b id="adminEmail"></b></section>
+  <section id="video" class="section-wrap content-section">
+    <div class="section-head"><div><small class="eyebrow">STUDIO VIDÉO</small><h2>Choisis ton univers de création.</h2></div><p>Les connexions aux moteurs vidéo seront activées séparément.</p></div>
+    <div class="model-grid">
+      <article class="model-card"><div class="model-art art-film">▶</div><div class="model-info"><span class="tool-label soon">À CONNECTER</span><h3>Texte vers vidéo</h3><p>Transformer une description en idée de vidéo.</p><small>Génération vidéo</small></div></article>
+      <article class="model-card"><div class="model-art art-image">▧</div><div class="model-info"><span class="tool-label soon">À CONNECTER</span><h3>Image vers vidéo</h3><p>Animer une image pour préparer une séquence.</p><small>Animation d’image</small></div></article>
+      <article class="model-card"><div class="model-art art-3d">◇</div><div class="model-info"><span class="tool-label soon">À CONNECTER</span><h3>Vidéo 3D & animation</h3><p>Préparer des scènes et personnages animés.</p><small>Animation créative</small></div></article>
+      <article class="model-card"><div class="model-art art-story">✧</div><div class="model-info"><span class="tool-label soon">À CONNECTER</span><h3>Scènes & narration</h3><p>Organiser les scènes d’une histoire vidéo.</p><small>Storyboard</small></div></article>
+    </div>
+    <p class="notice">Ces cartes présentent les catégories prévues. Elles ne lancent pas encore de génération vidéo et aucun crédit n’est débité ici.</p>
+  </section>
+  <section id="ideas" class="section-wrap ideas-section"><div><small class="eyebrow">SCÈNES & IDÉES</small><h2>Une idée commence ici.</h2><p>Prépare tes personnages, tes dialogues et tes scènes avant de passer à la création.</p></div><div class="idea-tiles"><div>✎ <b>Scénarios</b><small>En préparation</small></div><div>◈ <b>Personnages</b><small>En préparation</small></div><div>▤ <b>Storyboard</b><small>En préparation</small></div></div></section>
+  <section id="account" class="section-wrap account-section">
+    <div class="section-head"><div><small class="eyebrow">ESPACE PERSONNEL</small><h2>Mon compte</h2></div><p>Connecte-toi pour consulter les informations de ta session.</p></div>
+    <div class="account-grid"><article class="account-card"><div class="account-avatar">♙</div><div><small>COMPTE CONNECTÉ</small><h3 id="profileName">Visiteur</h3><p id="profileEmail">Connecte-toi avec Google pour afficher ton compte.</p><span id="profileCredits" class="credit-pill">0 crédits</span></div></article>
+    <article class="account-card settings-card"><h3>Paramètres du compte</h3><p>Confidentialité, préférences et gestion du profil seront ajoutées avec un stockage sécurisé.</p><span class="tool-label soon">EN PRÉPARATION</span></article>
+    <article class="account-card settings-card"><h3>Mes clips & créations</h3><p>La sauvegarde en ligne de tes clips sera disponible après la mise en place de l’espace de stockage.</p><span class="tool-label soon">EN PRÉPARATION</span></article></div>
+  </section>
+  <section id="admin" hidden class="admin-panel"><div><small class="eyebrow">ESPACE PRIVÉ</small><h2>Administration</h2><p>Accès administrateur vérifié pour cette session.</p></div><b id="adminEmail"></b></section>
   <p class="muted privacy"><a href="/privacy.html">Confidentialité</a></p>
 </main>
-<footer>© <span id="year"></span> King Pro Shop</footer><div id="toast" role="status"></div>
+<footer>© <span id="year"></span> King Pro Shop <span>·</span> Ton studio créatif IA</footer><div id="toast" role="status"></div>
 <script src="/app.js" defer></script>
 </body></html>
