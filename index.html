@@ -11,7 +11,7 @@
 <header class="topbar">
   <a class="brand" href="#home"><span class="crown">♛</span> KING PRO SHOP</a>
   <nav class="topnav" aria-label="Navigation principale">
-    <a href="#home">Accueil</a><a href="#chat">King.Chat</a><a href="#video">Studio vidéo</a><a href="#account">Mon compte</a>
+    <a href="#home">Accueil</a><a href="#chat">King.Chat</a><a href="#discover">Découvrir</a><a href="#video">Studio vidéo</a><a href="#account">Mon compte</a>
   </nav>
   <div class="actions"><span id="credits">0 crédits</span><button id="login">Continuer avec Google</button><button id="logout" hidden>Déconnexion</button></div>
 </header>
@@ -30,6 +30,32 @@
       <article class="tool-card"><div class="tool-icon">▣</div><span class="tool-label soon">STUDIO CRÉATIF</span><h3>Studio Vidéo</h3><p>Découvre les familles de modèles vidéo prévues dans ton studio.</p><button data-go="video">Voir les modèles <span>→</span></button></article>
       <article class="tool-card"><div class="tool-icon">✺</div><span class="tool-label soon">INSPIRATION</span><h3>Scènes & Idées</h3><p>Un espace pour préparer tes concepts et tes scénarios.</p><a href="#ideas">Découvrir <span>→</span></a></article>
     </div>
+  </section>
+  <section id="discover" class="section-wrap discover-section">
+    <div class="section-head"><div><small class="eyebrow">GALERIE D’INSPIRATION</small><h2>Regarde avant de choisir.</h2></div><p>Visionne ces exemples, donne ton avis, puis explore le type de création qui t’intéresse.</p></div>
+    <div class="preview-grid">
+      <article class="preview-card">
+        <video controls playsinline preload="metadata" poster="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+          Ton navigateur ne peut pas lire cette vidéo.
+        </video>
+        <div class="preview-info"><span class="tool-label live">EXEMPLE LIBRE</span><h3>Fleur en mouvement</h3><p>Un court exemple vidéo pour tester le lecteur et découvrir la galerie.</p>
+          <div class="preview-actions"><button type="button" data-vote="flower" data-value="like">♡ J’aime</button><button type="button" data-vote="flower" data-value="dislike">Je n’aime pas</button><button type="button" class="choose-model" data-go="video">Explorer les modèles →</button></div>
+          <small class="vote-status" id="vote-flower">Ton avis n’a pas encore été donné.</small>
+        </div>
+      </article>
+      <article class="preview-card">
+        <video controls playsinline preload="metadata">
+          <source src="https://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
+          Ton navigateur ne peut pas lire cette vidéo.
+        </video>
+        <div class="preview-info"><span class="tool-label live">BANDE-ANNONCE</span><h3>Sintel — exemple d’animation</h3><p>Un exemple d’animation pour observer un style de narration visuelle.</p>
+          <div class="preview-actions"><button type="button" data-vote="sintel" data-value="like">♡ J’aime</button><button type="button" data-vote="sintel" data-value="dislike">Je n’aime pas</button><button type="button" class="choose-model" data-go="video">Explorer les modèles →</button></div>
+          <small class="vote-status" id="vote-sintel">Ton avis n’a pas encore été donné.</small>
+        </div>
+      </article>
+    </div>
+    <p class="notice">Ce sont des vidéos d’exemple externes, pas des créations générées par King Pro Shop. Tes avis sont conservés uniquement sur cet appareil pour le moment.</p>
   </section>
   <section id="chat" class="chat-section">
     <aside class="chat-sidebar">
