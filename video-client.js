@@ -81,7 +81,7 @@
           <p id="magicVideoStatus" class="magic-video-status" role="status">Prêt à créer. Choisis un modèle ou écris ton prompt.</p><div id="magicVideoResult" class="magic-video-result"></div>
         </div>
       </div>
-      <div class="flow-library"><div class="flow-library-heading"><div><small>À TOI DE CRÉER</small><h3>50 modèles vidéo</h3><p>Appuie sur « Utiliser ce modèle » : son prompt sera placé directement dans le générateur.</p></div><span>50 IDÉES</span></div><div class="flow-template-grid" id="flowTemplateGrid"></div></div>
+      <div class="flow-library"><div class="flow-library-heading"><div><small>À TOI DE CRÉER</small><h3>50 styles de vidéos animées</h3><p>Choisis un style animé : son scénario sera préparé automatiquement dans le studio.</p></div><span>50 IDÉES</span></div><div class="flow-template-grid" id="flowTemplateGrid"></div></div>
     `;
     grid.insertAdjacentElement("beforebegin",panel);
     const promptBox=$("magicVideoPrompt"),status=$("magicVideoStatus"),result=$("magicVideoResult"),btn=$("magicVideoCreate");
@@ -89,14 +89,20 @@
     templates.forEach(([title,prompt],i)=>{
       const card=document.createElement("article");card.className="flow-template-card";
       const number=document.createElement("span");number.className="flow-template-number";number.textContent=String(i+1).padStart(2,"0");
+      const scene=document.createElement("div");scene.className="flow-scene flow-scene-"+(i%10);
+      const visualSets=[
+        ["🎭","😂","✨"],["🐈","🏙️","⭐"],["🍉","🍋","💬"],["📦","💎","✨"],["🤖","🌆","⚡"],
+        ["🌍","🥁","🌅"],["🏫","📚","😄"],["🍲","🥕","🔥"],["🚀","🪐","🌟"],["🏔️","🌤️","🌲"]
+      ];
+      visualSets[i%visualSets.length].forEach((symbol,j)=>{const item=document.createElement("span");item.className="flow-scene-object object-"+j;item.textContent=symbol;scene.append(item)});
       const heading=document.createElement("h4");heading.textContent=title;
-      const desc=document.createElement("p");desc.textContent=prompt;
-      const use=document.createElement("button");use.type="button";use.textContent="Utiliser ce modèle";use.addEventListener("click",()=>{
+      const kind=document.createElement("span");kind.className="flow-scene-kind";kind.textContent="APERÇU ANIMÉ · STYLE "+(i%3===0?"3D":i%3===1?"CARTOON":"CINÉMA");
+      const use=document.createElement("button");use.type="button";use.textContent="Choisir ce style";use.addEventListener("click",()=>{
         promptBox.value=prompt;promptBox.focus();promptBox.scrollIntoView({behavior:"smooth",block:"center"});
-        status.textContent="Modèle « "+title+" » chargé. Tu peux modifier le prompt avant de générer.";
+        status.textContent="Style « "+title+" » sélectionné. Tu peux lancer la création vidéo.";
         templateGrid.querySelectorAll("button").forEach(b=>b.classList.remove("chosen"));use.classList.add("chosen");
       });
-      card.append(number,heading,desc,use);templateGrid.append(card);
+      card.append(number,scene,heading,kind,use);templateGrid.append(card);
     });
     const showError=message=>{status.textContent=message;status.className="magic-video-status error"};
     $("videoFormat").addEventListener("change",()=>{$("videoSettingsSummary").textContent="5 s · "+$("videoFormat").value+" · 480p";});
