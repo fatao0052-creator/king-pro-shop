@@ -9,12 +9,36 @@
     panel.id="magicVideoPanel";
     panel.className="magic-video-panel";
     panel.innerHTML=`
-      <div class="magic-video-heading"><div><small class="eyebrow">GÉNÉRATION CONNECTÉE</small><h3>Créer une vidéo avec Magic Hour</h3><p>Essai administrateur · portrait 9:16 · 5 secondes · 480p · sans audio.</p></div><span class="magic-video-tag">BÊTA PRIVÉE</span></div>
-      <label for="magicVideoPrompt">Décris la vidéo que tu souhaites créer</label>
-      <textarea id="magicVideoPrompt" maxlength="1800" rows="4" placeholder="Ex. Un petit robot bleu marche dans une ville futuriste au coucher du soleil…"></textarea>
-      <div class="magic-video-actions"><button id="magicVideoCreate" type="button">Générer une vidéo</button><span id="magicVideoCost">La demande peut consommer les crédits de ton compte Magic Hour.</span></div>
-      <p id="magicVideoStatus" class="magic-video-status" role="status">Aucune génération lancée.</p>
-      <div id="magicVideoResult" class="magic-video-result"></div>
+      <div class="flow-topline">
+        <div class="flow-brand"><span class="flow-mark">✦</span><div><strong>FLOW STUDIO</strong><small>by KING PRO SHOP</small></div></div>
+        <span class="flow-private">ESPACE PRIVÉ · BÊTA</span>
+      </div>
+      <div class="flow-layout">
+        <aside class="flow-tools">
+          <div class="flow-side-title">CRÉATION</div>
+          <div class="flow-tool active"><span>▣</span><div><b>Texte vers vidéo</b><small>Créer depuis une idée</small></div></div>
+          <div class="flow-tool muted-tool"><span>▧</span><div><b>Image vers vidéo</b><small>Bientôt disponible</small></div></div>
+          <div class="flow-side-title flow-settings-title">PARAMÈTRES</div>
+          <div class="flow-setting"><small>MODÈLE</small><b>LTX 2.5</b></div>
+          <div class="flow-setting"><small>FORMAT</small><b>Portrait · 9:16</b></div>
+          <div class="flow-setting"><small>DURÉE</small><b>5 secondes</b></div>
+          <div class="flow-setting"><small>QUALITÉ</small><b>480p · Aperçu</b></div>
+          <p class="flow-note">Les réglages sont fixés pour ce premier essai.</p>
+        </aside>
+        <div class="flow-workspace">
+          <div class="flow-canvas">
+            <div class="flow-canvas-glow"></div>
+            <div class="flow-placeholder"><div class="flow-play">✦</div><b>Ton idée prend vie ici</b><p>Écris une description en bas pour créer ta première vidéo.</p><span>APERÇU VIDÉO · 9:16</span></div>
+          </div>
+          <div class="flow-composer">
+            <div class="flow-composer-head"><div><small>TON PROMPT</small><b>Décris la scène que tu imagines</b></div><span>FRANÇAIS ACCEPTÉ</span></div>
+            <textarea id="magicVideoPrompt" maxlength="1800" rows="4" placeholder="Ex. Un petit robot bleu marche dans une ville futuriste au coucher du soleil, caméra fluide, lumière cinématographique…"></textarea>
+            <div class="flow-composer-foot"><span>5 s · 9:16 · 480p · sans audio</span><button id="magicVideoCreate" type="button"><span>✦</span> Générer la vidéo</button></div>
+          </div>
+          <div class="flow-status-row"><p id="magicVideoStatus" class="magic-video-status" role="status">Prêt à créer. La génération peut consommer les crédits de ton compte Magic Hour.</p></div>
+          <div id="magicVideoResult" class="magic-video-result"></div>
+        </div>
+      </div>
     `;
     grid.insertAdjacentElement("beforebegin",panel);
     const btn=$("magicVideoCreate"),status=$("magicVideoStatus"),result=$("magicVideoResult");
@@ -40,13 +64,12 @@
             const video=document.createElement("video");video.controls=true;video.playsInline=true;video.src=data.videoUrl;
             const link=document.createElement("a");link.href=data.videoUrl;link.target="_blank";link.rel="noopener";link.textContent="Ouvrir la vidéo";
             result.append(video,link);status.textContent="Vidéo terminée ! Le lien de lecture peut expirer : enregistre ton résultat.";finished=true;
+            const placeholder=panel.querySelector(".flow-placeholder");if(placeholder)placeholder.hidden=true;
           }else if(data.status==="error"||data.status==="canceled"){
             throw new Error(data.error||"La génération a échoué ou a été annulée.");
-          }else{
-            status.textContent="Génération en cours : "+data.status+"…";
-          }
+          }else{status.textContent="Génération en cours : "+data.status+"…";}
         }
-        if(!finished)status.textContent="La génération prend plus de temps que prévu. Réessaie de vérifier plus tard depuis Magic Hour.";
+        if(!finished)status.textContent="La génération prend plus de temps que prévu. Vérifie plus tard depuis Magic Hour.";
       }catch(error){showError(error.message)}
       finally{btn.disabled=false}
     });
