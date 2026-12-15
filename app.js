@@ -15,3 +15,64 @@ $("start").onclick=()=>{if(!current){$("login").click();return}$("chat").scrollI
 document.querySelector('[data-open="chat"]').onclick=()=>$("chat").scrollIntoView({behavior:"smooth"});
 $("chatForm").onsubmit=async e=>{e.preventDefault();if(!current){notify("Connecte-toi avec Google.");$("login").click();return}const v=$("prompt").value.trim();if(!v)return;$("prompt").value="";message(v,"user");try{const d=await request("/api/chat",{message:v});message(d.reply,"bot");if(d.credits!==undefined){current.credits=d.credits;account(current)}}catch(err){message(err.message,"bot")}};
 $("year").textContent=new Date().getFullYear();
+
+// Wan2.2 video studio
+document.querySelector('[data-open="video"]')?.addEventListener("click",()=>document.getElementById("videoStudio")?.scrollIntoView({behavior:"smooth"}));
+
+function readImageAsDataUrl(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result));
+    reader.onerror=()=>reject(new Error("Impossible de lire cette image."));
+    reader.readAsDataURL(file);
+  });
+}
+
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+
+async function followVideoJob(eventId){
+  for(let attempt=0;attempt<15;attempt++){
+    await wait(12000);
+    const result=await request("/api/video?eventId="+encodeURIComponent(eventId));
+    if(result.status==="complete"){
+      const player=$("generatedVideo");
+      player.src=result.url;
+      player.hidden=false;
+      player.load();
+      $("videoStatus").textContent=result.message||"Vidéo prête. Tu peux la regarder.";
+      $("generateVideo").disabled=false;
+      $("generateVideo").textContent="Générer une autre vidéo →";
+      return;
+    }
+    $("videoStatus").textContent="Génération en cours… ("+(attempt+1)+"/15). Cela peut prendre plusieurs minutes.";
+  }
+  $("videoStatus").textContent="La génération prend plus de temps que prévu. Réessaie de vérifier dans quelques instants.";
+  $("generateVideo").disabled=false;
+  $("generateVideo").textContent="Réessayer";
+}
+
+$("videoForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!current){notify("Connecte-toi avec Google pour générer une vidéo.");$("login").click();return;}
+  const prompt=$("videoPrompt").value.trim();
+  const file=$("videoImage").files?.[0];
+  if(!prompt){notify("Écris une description de ta vidéo.");return;}
+  if(file&&file.size>3*1024*1024){notify("Choisis une image de moins de 3 Mo.");return;}
+  const button=$("generateVideo");
+  button.disabled=true;
+  button.textContent="Envoi de la demande…";
+  $("videoStatus").textContent="Connexion au générateur Wan2.2…";
+  $("generatedVideo").hidden=true;
+  $("generatedVideo").removeAttribute("src");
+  try{
+    const image=file?await readImageAsDataUrl(file):null;
+    const started=await request("/api/video",{prompt,image});
+    $("videoStatus").textContent="Demande acceptée. Le générateur prépare ta vidéo…";
+    button.textContent="Génération en cours…";
+    await followVideoJob(started.eventId);
+  }catch(error){
+    $("videoStatus").textContent=error.message||"La génération a échoué.";
+    button.disabled=false;
+    button.textContent="Réessayer";
+  }
+});
