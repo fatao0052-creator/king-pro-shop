@@ -30,3 +30,30 @@
 .magic-video-result{display:grid;gap:10px}.magic-video-result video{width:100%;max-width:440px;max-height:520px;object-fit:contain;border-radius:13px;background:#080710}.magic-video-result a{color:#c9aaff;font-size:12px}
 @media(max-width:760px){.flow-layout{grid-template-columns:1fr}.flow-tools{border-right:0;border-bottom:1px solid #292638;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.flow-side-title{grid-column:1/-1;margin:4px 3px}.flow-settings-title{margin-top:8px}.flow-tool{margin:0}.flow-setting{padding:9px 8px}.flow-note{display:none}.flow-workspace{padding:13px}.flow-canvas{min-height:270px}.flow-topline{padding:0 14px}}
 @media(max-width:420px){.flow-tools{grid-template-columns:1fr 1fr}.flow-private{font-size:8px}.flow-composer{padding:12px}.flow-composer-foot{align-items:flex-start;flex-direction:column}.flow-composer-foot button{width:100%}.flow-composer-head>span{display:none}}
+
+
+/* Bibliothèque de 50 modèles vidéo et progression */
+.flow-select-label{display:block;color:#817b91;font-size:9px;letter-spacing:1px;margin:12px 8px 6px}
+.flow-tools select{width:100%;box-sizing:border-box;background:#1b1828;color:#eee8fa;border:1px solid #554178;border-radius:9px;padding:10px;font:inherit;font-size:12px}
+.flow-library{padding:24px;border-top:1px solid #292638;background:#100f1a}
+.flow-library-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.flow-library-heading small{color:#b99aff;font-size:9px;letter-spacing:1.5px}
+.flow-library-heading h3{font-size:20px;margin:5px 0}
+.flow-library-heading p{font-size:12px;color:#a39bb3;margin:0;line-height:1.6}
+.flow-library-heading>span{font-size:10px;color:#c6b4ff;border:1px solid #544275;border-radius:30px;padding:7px 10px;white-space:nowrap}
+.flow-template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flow-template-card{min-width:0;padding:14px;border:1px solid #302b43;border-radius:13px;background:linear-gradient(145deg,#1a1727,#12111b);display:flex;flex-direction:column;align-items:flex-start}
+.flow-template-number{font-size:10px;color:#b99aff;font-weight:800;letter-spacing:1px}
+.flow-template-card h4{font-size:13px;margin:8px 0}
+.flow-template-card p{font-size:11px;line-height:1.55;color:#a39bb3;margin:0 0 13px;flex:1}
+.flow-template-card button{width:100%;border:1px solid #7156a6;border-radius:9px;padding:9px 8px;background:#241b37;color:#e7dcff;font-size:11px;font-weight:700}
+.flow-template-card button.chosen,.flow-template-card button:active{background:#7652c5;border-color:#a88bff}
+.flow-progress{padding:14px;border:1px solid #3b3153;border-radius:12px;background:#151321}
+.flow-progress[hidden]{display:none}
+.flow-progress-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:10px}
+.flow-progress-head strong{color:#c7aaff;font-variant-numeric:tabular-nums}
+.flow-progress-track{height:8px;border-radius:20px;background:#302b40;overflow:hidden}
+.flow-progress-track span{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#8057db,#c4a7ff);transition:width .5s ease}
+.flow-progress>small{display:block;color:#938ba4;font-size:10px;margin-top:8px}
+@media(max-width:760px){.flow-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-library{padding:16px}}
+@media(max-width:380px){.flow-template-grid{grid-template-columns:1fr}.flow-library-heading{display:block}.flow-library-heading>span{display:inline-block;margin-top:10px}}
