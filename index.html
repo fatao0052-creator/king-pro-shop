@@ -1,98 +1,77 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Cexi, votre assistant IA tout-en-un.">
-  <title>Cexi — Votre assistant IA</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff">
+<meta name="description" content="Cexi — votre espace d'intelligence artificielle."><title>Cexi — Intelligence artificielle</title>
+<link rel="stylesheet" href="/style.css"><script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="/" aria-label="Cexi accueil">
-        <span class="brand-mark" aria-hidden="true">♛</span><span>Cexi</span>
-      </a>
-      <nav class="side-nav" aria-label="Navigation principale">
-        <a class="nav-link active" href="#chat"><span class="nav-icon">◉</span> Chat IA</a>
-        <a class="nav-link" href="#videoStudio"><span class="nav-icon">▣</span> Générateur vidéo</a>
-        <a class="nav-link" href="#account"><span class="nav-icon">◌</span> Mon compte</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="credit-card"><span class="credit-gem">◆</span><div><strong id="creditCount">—</strong><small>Crédits disponibles</small></div></div>
-        <p class="sidebar-note">Cexi · Simplement intelligent.</p>
-      </div>
-    </aside>
-
-    <div class="main-column">
-      <header class="topbar">
-        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
-        <div class="topbar-label">Votre espace intelligent</div>
-        <div class="top-actions">
-          <span class="credit-pill" id="credits">0 crédits</span>
-          <button class="login-button" id="login">Se connecter</button>
-          <button class="login-button" id="logout" hidden>Déconnexion</button>
-        </div>
-      </header>
-
-      <main class="content">
-        <section class="welcome" id="home">
-          <div class="welcome-mark" aria-hidden="true">♛</div>
-          <p class="eyebrow">VOTRE ASSISTANT PERSONNEL</p>
-          <h1>Bienvenue sur <span>Cexi</span></h1>
-          <p class="welcome-copy">Votre IA tout-en-un, simple et puissante.</p>
-          <div class="quick-actions">
-            <button class="quick-card" data-scroll="chat"><span class="quick-icon">◉</span><strong>Discuter avec Cexi</strong><small>Posez toutes vos questions</small></button>
-            <button class="quick-card" data-scroll="videoStudio"><span class="quick-icon">▣</span><strong>Créer une vidéo</strong><small>Donnez vie à vos idées</small></button>
-          </div>
-        </section>
-
-        <section class="workspace chat-panel" id="chat">
-          <div class="section-heading"><div><p class="eyebrow">CONVERSATION</p><h2>Chat IA</h2></div><span class="online-dot">Assistant disponible</span></div>
-          <div id="messages" class="messages" aria-live="polite">
-            <div class="assistant-message"><span class="assistant-avatar">♛</span><div class="bubble"><strong>Bonjour ! Je suis Cexi.</strong><p>Je peux répondre à tes questions, t'aider à apprendre, écrire et réfléchir à tes projets. Que souhaites-tu faire ?</p></div></div>
-          </div>
-          <form id="chatForm" class="composer">
-            <textarea id="prompt" maxlength="4000" rows="1" placeholder="Écrivez votre message ici..." required></textarea>
-            <button class="send-button" aria-label="Envoyer le message">➤</button>
-          </form>
-          <p class="disclaimer">Cexi peut parfois se tromper. Vérifiez les informations importantes.</p>
-        </section>
-
-        <section class="workspace video-panel" id="videoStudio">
-          <div class="section-heading"><div><p class="eyebrow">CRÉATION</p><h2>Générateur de vidéos</h2></div><span class="feature-tag">IA vidéo</span></div>
-          <p class="section-copy">Décrivez la vidéo que vous imaginez. Vous pouvez aussi ajouter une image de départ.</p>
-          <form id="videoForm" class="video-form">
-            <label for="videoPrompt">Description de la vidéo</label>
-            <textarea id="videoPrompt" maxlength="3000" placeholder="Exemple : une scène animée en 3D dans un village coloré..." required></textarea>
-            <label class="upload-box" for="videoImage"><span class="upload-icon">＋</span><span><strong>Ajouter une image</strong><small>PNG, JPG ou WebP · 3 Mo maximum · facultatif</small></span><input id="videoImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
-            <button class="primary-button" id="generateVideo" type="submit">Générer ma vidéo <span>→</span></button>
-          </form>
-          <p id="videoStatus" class="status-text" role="status">Connectez-vous pour commencer.</p>
-          <video id="generatedVideo" controls playsinline hidden></video>
-        </section>
-
-        <section class="account-panel" id="account">
-          <div><p class="eyebrow">ESPACE PERSONNEL</p><h2>Mon compte</h2><p id="accountText">Vous n'êtes pas connecté.</p></div>
-          <div class="account-credit"><span class="credit-gem">◆</span><div><strong id="accountCredits">—</strong><small>Crédits disponibles</small></div></div>
-        </section>
-
-        <section id="signupPanel" class="signup-panel" hidden>
-          <button class="close-signup" id="closeSignup" type="button" aria-label="Fermer">×</button>
-          <p class="eyebrow">VOTRE ESPACE CEXI</p><h2>Connectez-vous</h2>
-          <p>Choisissez votre compte pour accéder à votre assistant.</p>
-          <label class="consent"><input type="checkbox" id="acceptTerms"> J’accepte les <a href="/terms.html" target="_blank" rel="noopener">Conditions d’utilisation</a> et la <a href="/privacy.html" target="_blank" rel="noopener">Politique de confidentialité</a>.</label>
-          <div id="googleButtonWrap" hidden><div id="googleButton"></div></div>
-          <p class="status-text">Le bouton de connexion apparaît après acceptation.</p>
-        </section>
-        <section id="admin" hidden class="account-panel"><div><p class="eyebrow">ESPACE PRIVÉ</p><h2>Administration</h2><p>Accès administrateur vérifié.</p></div><strong id="adminEmail"></strong></section>
-        <footer><span>© <span id="year"></span> Cexi</span><span><a href="/terms.html">Conditions</a><a href="/privacy.html">Confidentialité</a></span></footer>
-      </main>
+<section id="authScreen" class="auth-screen">
+  <div class="auth-brand"><span class="brand-mark">♛</span><span>Cexi</span></div>
+  <div class="auth-card">
+    <div class="auth-symbol">♛</div>
+    <p class="eyebrow">VOTRE ESPACE IA PERSONNEL</p>
+    <h1>Bienvenue sur <span>Cexi</span></h1>
+    <p class="auth-lead">Un seul espace pour discuter, apprendre, écrire et créer.</p>
+    <div class="auth-benefits">
+      <div><span>✦</span><section><strong>Un assistant intelligent</strong><small>Posez vos questions et obtenez de l'aide.</small></section></div>
+      <div><span>▣</span><section><strong>Des outils de création</strong><small>Rédaction, programmation et vidéo IA.</small></section></div>
+      <div><span>◷</span><section><strong>Votre espace personnel</strong><small>Retrouvez vos outils après connexion.</small></section></div>
     </div>
+    <label class="consent auth-consent"><input type="checkbox" id="acceptTerms"> J'accepte les <a href="/terms.html" target="_blank" rel="noopener">conditions d'utilisation</a> et la <a href="/privacy.html" target="_blank" rel="noopener">politique de confidentialité</a>.</label>
+    <div class="auth-actions">
+      <button id="createAccount" class="auth-primary" disabled>Créer un compte</button>
+      <button id="signIn" class="auth-secondary" disabled>Se connecter</button>
+    </div>
+    <div id="googleAuth" class="google-auth" hidden><div id="googleButton"></div></div>
+    <p id="authStatus" class="auth-status">Coche la case pour continuer avec Google.</p>
+    <p class="auth-foot">En continuant, tu confirmes avoir l'autorisation d'utiliser ce compte.</p>
   </div>
-  <div id="toast" role="status" aria-live="polite"></div>
-  <script src="/app.js" defer></script>
-</body>
-</html>
+  <footer class="auth-footer">© <span id="authYear"></span> Cexi · <a href="/terms.html">Conditions</a> · <a href="/privacy.html">Confidentialité</a></footer>
+</section>
+
+<div class="app-shell" id="appShell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" id="brandHome"><span class="brand-mark">♛</span><span>Cexi</span></a>
+    <button class="new-chat" id="newChat">＋ Nouvelle conversation</button>
+    <nav class="side-nav" aria-label="Navigation">
+      <a class="nav-link active" href="#chat"><span class="nav-icon">◉</span> Chat IA</a>
+      <a class="nav-link" href="#videoStudio"><span class="nav-icon">▣</span> Créer une vidéo</a>
+      <a class="nav-link" href="#account"><span class="nav-icon">◌</span> Mon compte</a>
+    </nav>
+    <div class="history-area"><p class="history-title">RÉCENT</p><div id="historyList" class="history-list"><p class="history-empty">Tes conversations apparaîtront ici.</p></div></div>
+    <div class="sidebar-bottom"><div class="credit-card"><span class="credit-gem">◆</span><div><strong id="creditCount">0</strong><small>Crédits disponibles</small></div></div><p class="sidebar-note">Cexi · Simplement intelligent.</p></div>
+  </aside>
+  <div class="main-column">
+    <header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button><div class="topbar-label">Ton espace intelligent</div><div class="top-actions"><span class="credit-pill" id="credits">0 crédits</span><button class="profile-button" id="profileButton">Mon compte</button></div></header>
+    <main class="content">
+      <section class="welcome" id="home"><div class="welcome-mark">♛</div><p class="eyebrow">TON ASSISTANT PERSONNEL</p><h1>Que veux-tu faire <span>aujourd'hui ?</span></h1><p class="welcome-copy">Discute avec Cexi ou choisis un outil pour commencer.</p>
+        <div class="feature-grid">
+          <button class="feature-card" data-mode="assistant"><span class="feature-icon">✦</span><strong>Discuter avec Cexi</strong><small>Questions, idées et explications</small></button>
+          <button class="feature-card" data-mode="writing"><span class="feature-icon">✎</span><strong>Écrire un texte</strong><small>Messages, articles et scénarios</small></button>
+          <button class="feature-card" data-mode="coding"><span class="feature-icon">{ }</span><strong>Programmer</strong><small>Code et aide technique</small></button>
+          <button class="feature-card" data-mode="learning"><span class="feature-icon">⌘</span><strong>Apprendre</strong><small>Comprendre et progresser</small></button>
+          <button class="feature-card" data-scroll="videoStudio"><span class="feature-icon">▣</span><strong>Créer une vidéo</strong><small>Génération vidéo IA connectée</small></button>
+          <button class="feature-card" data-mode="translation"><span class="feature-icon">文</span><strong>Traduire</strong><small>Traduction et reformulation</small></button>
+        </div>
+      </section>
+      <section class="workspace chat-panel" id="chat">
+        <div class="section-heading"><div><p class="eyebrow">ASSISTANT CEXI</p><h2 id="chatTitle">Nouvelle conversation</h2></div><span class="online-dot">Prêt à aider</span></div>
+        <div id="messages" class="messages" aria-live="polite"><div class="assistant-message"><span class="assistant-avatar">♛</span><div class="bubble">Bonjour ! Je suis Cexi. Comment puis-je t'aider aujourd'hui ?</div></div></div>
+        <div class="mode-row"><span>Mode :</span><button class="mode-chip active" data-mode="assistant">Assistant</button><button class="mode-chip" data-mode="writing">Rédaction</button><button class="mode-chip" data-mode="coding">Code</button><button class="mode-chip" data-mode="learning">Apprentissage</button><button class="mode-chip" data-mode="translation">Traduction</button></div>
+        <form id="chatForm" class="composer"><textarea id="prompt" maxlength="4000" rows="1" placeholder="Écris ton message à Cexi..." required></textarea><button class="send-button" aria-label="Envoyer">➤</button></form>
+        <p class="disclaimer">Les réponses de l'IA peuvent contenir des erreurs. Vérifie les informations importantes.</p>
+      </section>
+      <section class="workspace video-panel" id="videoStudio"><div class="section-heading"><div><p class="eyebrow">CRÉATION IA</p><h2>Générateur de vidéos</h2></div><span class="feature-tag">Hugging Face</span></div><p class="section-copy">Décris la vidéo que tu imagines. Le moteur vidéo connecté traitera ta demande selon sa disponibilité et ses limites.</p>
+        <form id="videoForm" class="video-form"><label for="videoPrompt">Description de la vidéo</label><textarea id="videoPrompt" maxlength="3000" placeholder="Exemple : une animation 3D comique dans un village coloré..." required></textarea><label class="upload-box" for="videoImage"><span class="upload-icon">＋</span><span><strong>Ajouter une image de départ</strong><small>PNG, JPG ou WebP · 3 Mo maximum · facultatif</small></span><input id="videoImage" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="primary-button" id="generateVideo" type="submit">Générer ma vidéo <span>→</span></button></form>
+        <p id="videoStatus" class="status-text" role="status">Décris ta vidéo pour commencer.</p><video id="generatedVideo" controls playsinline hidden></video>
+      </section>
+      <section class="account-panel" id="account"><div><p class="eyebrow">ESPACE PERSONNEL</p><h2>Mon compte</h2><p id="accountText"></p></div><div class="account-credit"><span class="credit-gem">◆</span><div><strong id="accountCredits">0</strong><small>Crédits disponibles</small></div></div><button class="logout-button" id="logout">Se déconnecter</button></section>
+      <section id="admin" hidden class="account-panel"><div><p class="eyebrow">ESPACE PRIVÉ</p><h2>Administration</h2><p>Accès administrateur vérifié.</p></div><strong id="adminEmail"></strong></section>
+      <footer><span>© <span id="year"></span> Cexi</span><span><a href="/terms.html">Conditions</a><a href="/privacy.html">Confidentialité</a></span></footer>
+    </main>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" defer></script>
+</body></html>
