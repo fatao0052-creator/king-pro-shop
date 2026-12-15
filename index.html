@@ -51,7 +51,7 @@
           <button class="feature-card" data-mode="writing"><span class="feature-icon">✎</span><strong>Écrire un texte</strong><small>Messages, articles et scénarios</small></button>
           <button class="feature-card" data-mode="coding"><span class="feature-icon">{ }</span><strong>Programmer</strong><small>Code et aide technique</small></button>
           <button class="feature-card" data-mode="learning"><span class="feature-icon">⌘</span><strong>Apprendre</strong><small>Comprendre et progresser</small></button>
-          <button class="feature-card" data-scroll="videoStudio"><span class="feature-icon">▣</span><strong>Créer une vidéo</strong><small>Génération vidéo IA connectée</small></button>
+          <button class="feature-card" data-scroll="videoStudio"><span class="feature-icon">▣</span><strong>Créer une vidéo</strong><small>Création de vidéos à partir de tes idées</small></button>
           <button class="feature-card" data-mode="translation"><span class="feature-icon">文</span><strong>Traduire</strong><small>Traduction et reformulation</small></button>
         </div>
       </section>
@@ -62,7 +62,7 @@
         <form id="chatForm" class="composer"><textarea id="prompt" maxlength="4000" rows="1" placeholder="Écris ton message à Cexi..." required></textarea><button class="send-button" aria-label="Envoyer">➤</button></form>
         <p class="disclaimer">Les réponses de l'IA peuvent contenir des erreurs. Vérifie les informations importantes.</p>
       </section>
-      <section class="workspace video-panel" id="videoStudio"><div class="section-heading"><div><p class="eyebrow">CRÉATION IA</p><h2>Générateur de vidéos</h2></div><span class="feature-tag">Hugging Face</span></div><p class="section-copy">Décris la vidéo que tu imagines. Le moteur vidéo connecté traitera ta demande selon sa disponibilité et ses limites.</p>
+      <section class="workspace video-panel" id="videoStudio"><div class="section-heading"><div><p class="eyebrow">CRÉATION IA</p><h2>Générateur de vidéos</h2></div><span class="feature-tag">Vidéo IA</span></div><p class="section-copy">Décris la vidéo que tu imagines. Le moteur vidéo connecté traitera ta demande selon sa disponibilité et ses limites.</p>
         <form id="videoForm" class="video-form"><label for="videoPrompt">Description de la vidéo</label><textarea id="videoPrompt" maxlength="3000" placeholder="Exemple : une animation 3D comique dans un village coloré..." required></textarea><label class="upload-box" for="videoImage"><span class="upload-icon">＋</span><span><strong>Ajouter une image de départ</strong><small>PNG, JPG ou WebP · 3 Mo maximum · facultatif</small></span><input id="videoImage" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="primary-button" id="generateVideo" type="submit">Générer ma vidéo <span>→</span></button></form>
         <p id="videoStatus" class="status-text" role="status">Décris ta vidéo pour commencer.</p><video id="generatedVideo" controls playsinline hidden></video>
       </section>
