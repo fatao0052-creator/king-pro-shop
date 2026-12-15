@@ -27,7 +27,9 @@
   <section class="section-wrap" id="tools">
     <div class="section-head"><div><small class="eyebrow">ESPACE DE CRÉATION</small><h2>Tous tes outils, au même endroit.</h2></div><p>Choisis un espace pour commencer ton travail.</p></div>
     <div class="tool-grid">
-      
+      <article class="tool-card featured"><div class="tool-icon">✦</div><span class="tool-label live">DISPONIBLE</span><h3>Discuter avec l’IA</h3><p>Pose tes questions, prépare tes idées et crée des prompts avec King.Chat.</p><button type="button" data-go="chat">Ouvrir King.Chat <span>→</span></button></article>
+      <article class="tool-card"><div class="tool-icon">▣</div><span class="tool-label soon">STUDIO VIDÉO</span><h3>Créer une vidéo</h3><p>Décris ta scène, choisis le format et prépare ta génération vidéo.</p><button type="button" data-go="video">Ouvrir le studio vidéo <span>→</span></button></article>
+      <article class="tool-card"><div class="tool-icon">▧</div><span class="tool-label soon">PRÉPARATION IA</span><h3>Créer une image</h3><p>Prépare une description détaillée pour ton image avec l’aide de King.Chat.</p><button type="button" data-action="image-prompt">Préparer une image <span>→</span></button></article>
     </div>
   </section>
   <section id="discover" class="section-wrap discover-section">
@@ -70,12 +72,16 @@
     </div>
   </section>
   <section id="video" class="section-wrap content-section">
-    <div class="section-head"><div><small class="eyebrow">STUDIO VIDÉO</small><h2>Crée tes vidéos.</h2></div><p>Imagine une scène, décris-la et lance ta création depuis ton espace personnel.</p></div>
-    
+    <div class="section-head"><div><small class="eyebrow">STUDIO VIDÉO</small><h2>Crée tes vidéos.</h2></div><p>Écris ton prompt, choisis les paramètres et prépare ta création.</p></div>
+    <div class="model-grid" aria-hidden="true"></div>
   </section>
   <section id="account" class="section-wrap account-section">
     <div class="section-head"><div><small class="eyebrow">ESPACE PERSONNEL</small><h2>Mon compte</h2></div><p>Connecte-toi pour consulter les informations de ta session.</p></div>
-    <div class="account-grid"></div>
+    <div class="account-grid">
+      <article class="account-card"><div class="account-avatar">♙</div><div><small>PROFIL</small><h3 id="profileName">Visiteur</h3><p id="profileEmail">Connecte-toi avec Google pour afficher ton compte.</p></div></article>
+      <article class="account-card"><div class="account-avatar">✦</div><div><small>CRÉDITS</small><h3 id="profileCredits">0 crédits</h3><p>Les crédits seront activés avec le système de portefeuille.</p></div></article>
+      <article class="account-card settings-card"><div><small>PRÉFÉRENCES DE KING.CHAT</small><h3>Instructions personnelles</h3><textarea id="chatInstructions" class="settings-input" maxlength="1200" placeholder="Ex. Réponds en français et donne des étapes simples."></textarea><button id="saveInstructions" class="settings-save" type="button">Enregistrer</button><p id="instructionsStatus">Préférences enregistrées sur cet appareil.</p></div></article>
+    </div>
   </section>
   <section id="prompts" class="section-wrap prompts-section">
     <div class="section-head"><div><small class="eyebrow">BIBLIOTHÈQUE CRÉATIVE</small><h2>Des prompts prêts à adapter.</h2></div><p>Choisis une idée, copie-la et personnalise-la dans King.Chat.</p></div>
