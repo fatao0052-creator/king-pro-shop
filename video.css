@@ -57,3 +57,29 @@
 .flow-progress>small{display:block;color:#938ba4;font-size:10px;margin-top:8px}
 @media(max-width:760px){.flow-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-library{padding:16px}}
 @media(max-width:380px){.flow-template-grid{grid-template-columns:1fr}.flow-library-heading{display:block}.flow-library-heading>span{display:inline-block;margin-top:10px}}
+
+
+/* Cartes visuelles : aperçus animés des styles vidéo */
+.flow-template-card{padding:11px;gap:8px}
+.flow-scene{height:118px;width:100%;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #51416f;border-radius:11px;background:radial-gradient(circle at 50% 45%,#4a326e,#171326 72%);isolation:isolate}
+.flow-scene:before,.flow-scene:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;z-index:-1}
+.flow-scene:before{width:85px;height:85px;background:#a477ff44;top:-35px;left:-20px;animation:sceneGlow 5s ease-in-out infinite alternate}
+.flow-scene:after{width:70px;height:70px;background:#36c6ff33;bottom:-32px;right:-12px;animation:sceneGlow 4s ease-in-out infinite alternate-reverse}
+.flow-scene-object{font-size:34px;display:inline-block;filter:drop-shadow(0 5px 8px #0008);animation:sceneFloat 2.4s ease-in-out infinite}
+.flow-scene-object.object-1{animation-delay:.35s;transform:translateY(-5px) scale(1.12)}
+.flow-scene-object.object-2{animation-delay:.7s;transform:translateY(5px) scale(.9)}
+.flow-scene-1{background:linear-gradient(145deg,#172a43,#3d2860)}
+.flow-scene-2{background:linear-gradient(145deg,#56304b,#23162e)}
+.flow-scene-3{background:linear-gradient(145deg,#1c3551,#42316b)}
+.flow-scene-4{background:linear-gradient(145deg,#203a46,#30204d)}
+.flow-scene-5{background:linear-gradient(145deg,#49311f,#21172f)}
+.flow-scene-6{background:linear-gradient(145deg,#193c39,#29204b)}
+.flow-scene-7{background:linear-gradient(145deg,#3d274d,#172b44)}
+.flow-scene-8{background:linear-gradient(145deg,#263b63,#46254c)}
+.flow-scene-9{background:linear-gradient(145deg,#17434a,#29204b)}
+.flow-scene-kind{font-size:8px;letter-spacing:1px;color:#bba7e9}
+.flow-template-card h4{margin:2px 0 0}
+.flow-template-card button{margin-top:4px}
+@keyframes sceneFloat{0%,100%{translate:0 5px}50%{translate:0 -9px;scale:1.12}}
+@keyframes sceneGlow{from{transform:scale(.8);opacity:.25}to{transform:scale(1.35);opacity:.7}}
+@media(prefers-reduced-motion:reduce){.flow-scene-object,.flow-scene:before,.flow-scene:after{animation:none}}
