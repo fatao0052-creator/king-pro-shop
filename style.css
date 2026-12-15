@@ -1,2 +1,8 @@
 
 .signup{max-width:760px!important;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px!important}.consent{display:block;padding:16px;border:1px solid var(--line);border-radius:12px;line-height:1.8;margin:18px 0}.consent input{width:18px;height:18px;vertical-align:middle;margin-right:8px;accent-color:#9b79ff}#googleButtonWrap{margin:18px 0}.legal{max-width:850px;margin:45px auto!important;padding:28px!important;line-height:1.8}.legal h1{font-size:36px}.legal h2{margin-top:28px}.legal p{color:var(--muted)}.legal-links{text-align:center;padding:12px}
+#videoStudio{max-width:900px;margin:48px auto;padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+#videoStudio textarea{display:block;width:100%;min-height:130px;margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:inherit;resize:vertical}
+#videoStudio input[type=file]{display:block;width:100%;margin:12px 0 20px;color:var(--muted)}
+#videoStudio video{display:block;width:100%;max-height:520px;margin:20px auto 0;border-radius:14px;background:#05040b}
+#videoStudio button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){#videoStudio{margin:28px 10px;padding:18px}}
