@@ -50,12 +50,15 @@
       }catch(error){showError(error.message)}
       finally{btn.disabled=false}
     });
-    if($("admin")&&!$("admin").hidden){
-      panel.hidden=false;
-    }else{
-      panel.hidden=true;
-      status.textContent="Connecte-toi avec le compte administrateur pour accéder à cet essai privé.";
-    }
+    const syncAccess=()=>{
+      const isAdmin=!!$("admin")&&!$("admin").hidden;
+      panel.hidden=!isAdmin;
+      if(!isAdmin)status.textContent="Connecte-toi avec le compte administrateur pour accéder à cet essai privé.";
+      else if(status.textContent.startsWith("Connecte-toi"))status.textContent="Accès administrateur confirmé. Aucune vidéo n'a encore été générée.";
+    };
+    const adminPanel=$("admin");
+    if(adminPanel&&window.MutationObserver)new MutationObserver(syncAccess).observe(adminPanel,{attributes:true,attributeFilter:["hidden"]});
+    syncAccess();
   };
   window.addEventListener("load",mount);
 })();
