@@ -10,7 +10,7 @@
     panel.className="magic-video-panel";
     panel.innerHTML=`
       <div class="flow-topline">
-        <div class="flow-brand"><span class="flow-mark">✦</span><div><strong>FLOW STUDIO</strong><small>by KING PRO SHOP</small></div></div>
+        <div class="flow-brand"><span class="flow-mark">✦</span><div><strong>KING PRO SHOP</strong><small>STUDIO VIDÉO</small></div></div>
         <span class="flow-private">ESPACE PRIVÉ · BÊTA</span>
       </div>
       <div class="flow-layout">
@@ -19,7 +19,7 @@
           <div class="flow-tool active"><span>▣</span><div><b>Texte vers vidéo</b><small>Créer depuis une idée</small></div></div>
           <div class="flow-tool muted-tool"><span>▧</span><div><b>Image vers vidéo</b><small>Bientôt disponible</small></div></div>
           <div class="flow-side-title flow-settings-title">PARAMÈTRES</div>
-          <div class="flow-setting"><small>MODÈLE</small><b>LTX 2.5</b></div>
+          <div class="flow-setting"><small>MOTEUR VIDÉO</small><b>Connecté</b></div>
           <div class="flow-setting"><small>FORMAT</small><b>Portrait · 9:16</b></div>
           <div class="flow-setting"><small>DURÉE</small><b>5 secondes</b></div>
           <div class="flow-setting"><small>QUALITÉ</small><b>480p · Aperçu</b></div>
@@ -35,7 +35,7 @@
             <textarea id="magicVideoPrompt" maxlength="1800" rows="4" placeholder="Ex. Un petit robot bleu marche dans une ville futuriste au coucher du soleil, caméra fluide, lumière cinématographique…"></textarea>
             <div class="flow-composer-foot"><span>5 s · 9:16 · 480p · sans audio</span><button id="magicVideoCreate" type="button"><span>✦</span> Générer la vidéo</button></div>
           </div>
-          <div class="flow-status-row"><p id="magicVideoStatus" class="magic-video-status" role="status">Prêt à créer. La génération peut consommer les crédits de ton compte Magic Hour.</p></div>
+          <div class="flow-status-row"><p id="magicVideoStatus" class="magic-video-status" role="status">Prêt à créer. La génération peut utiliser les crédits disponibles de ton espace vidéo.</p></div>
           <div id="magicVideoResult" class="magic-video-result"></div>
         </div>
       </div>
@@ -46,13 +46,13 @@
     btn.addEventListener("click",async()=>{
       const prompt=$("magicVideoPrompt").value.trim();
       if(prompt.length<5){showError("Écris une description d'au moins 5 caractères.");return}
-      if(!window.confirm("La génération peut consommer les crédits Magic Hour de ton compte. Continuer ?"))return;
-      btn.disabled=true;status.className="magic-video-status";status.textContent="Envoi de la demande à Magic Hour…";result.replaceChildren();
+      if(!window.confirm("La génération peut utiliser les crédits disponibles de ton espace vidéo. Continuer ?"))return;
+      btn.disabled=true;status.className="magic-video-status";status.textContent="Préparation de ta vidéo…";result.replaceChildren();
       try{
         const create=await fetch("/api/video/create",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({prompt})});
         const created=await create.json().catch(()=>({}));
         if(!create.ok)throw new Error(created.error||"La demande vidéo a échoué.");
-        status.textContent="Demande acceptée. Magic Hour prépare la vidéo…";
+        status.textContent="Demande acceptée. Ton studio prépare la vidéo…";
         if(created.creditsCharged!==null&&created.creditsCharged!==undefined)status.textContent+=" Crédits estimés : "+created.creditsCharged+".";
         let finished=false;
         for(let attempt=0;attempt<90&&!finished;attempt++){
